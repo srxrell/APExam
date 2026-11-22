@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "365022368157",
+    "project_id": "apexam-fb372",
+    "storage_bucket": "apexam-fb372.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:365022368157:android:c59001ef8b054b8d125f74",
+        "android_client_info": {
+          "package_name": "my.apu.examcompanion"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD5M1tlA9fR66oEB1dXNe7oR4NCVMqdn5A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

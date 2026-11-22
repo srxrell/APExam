@@ -1,0 +1,1089 @@
+@import "tailwindcss";
+@import "./variables.css";
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+/* Native Mobile Viewport Stage */
+.ap-stage {
+  height: 100dvh;
+  width: 100%;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Native Mobile App Shell (430px on phone/narrow viewport, Full Desktop Web App on >= 900px) */
+.ap-sheet {
+  width: 100%;
+  max-width: 460px;
+  height: 100dvh;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
+  transition: background-color 0.2s ease;
+}
+
+@media (min-width: 500px) and (max-width: 899px) {
+  .ap-sheet {
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+  }
+}
+
+/* Desktop Sidebar is hidden on mobile (< 900px) */
+.ap-desktop-sidebar {
+  display: none;
+}
+
+.ap-body-layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.ap-main-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ap-modules-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ap-modules-grid .ap-card {
+  margin-bottom: 0;
+}
+
+.ap-workspace-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ap-workspace-col-main,
+.ap-workspace-col-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ap-workspace-grid .ap-card {
+  margin-bottom: 0;
+}
+
+/* Top Header (Matches Figma: ONLY "APExam" on left + Search icon on right) */
+.ap-header {
+  z-index: 40;
+  height: 60px;
+  padding: 0 22px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.ap-logo {
+  font-size: 1.26rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ap-logo-blue {
+  color: var(--ap-blue);
+}
+
+.ap-logo-black {
+  color: var(--text-primary);
+}
+
+.ap-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--ap-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.ap-icon-btn:hover {
+  background: var(--ap-blue-soft);
+}
+
+.ap-icon-btn:active {
+  transform: scale(0.93);
+}
+
+/* Native Internal Scrollable Viewport */
+.ap-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  padding: 24px 22px 32px 22px;
+}
+
+.ap-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ap-content::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 999px;
+}
+
+@keyframes apFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ap-fade {
+  animation: apFadeIn 0.18s ease forwards;
+}
+
+/* Dashboard Profile Section (Exact match to Frame 1 & APSpace) */
+.ap-profile-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 8px;
+  margin-bottom: 24px;
+}
+
+.ap-avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 9999px;
+  background: #d4d4d8;
+  border: 2px solid #71717a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.ap-avatar:hover {
+  transform: scale(1.02);
+  border-color: var(--ap-blue);
+}
+
+.ap-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ap-profile-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.015em;
+}
+
+.ap-profile-meta {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+/* Primary Blue Button (Matches Figma Rounded Blue Buttons) */
+.ap-btn-blue {
+  width: 100%;
+  background: var(--ap-blue);
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 15px 20px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.ap-btn-blue:hover:not(:disabled) {
+  background: var(--ap-blue-hover);
+}
+
+.ap-btn-blue:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.ap-btn-blue:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Secondary Monochrome Button */
+.ap-btn-outline {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.ap-btn-outline:hover {
+  border-color: var(--ap-blue);
+  color: var(--ap-blue);
+}
+
+.ap-badge-blue {
+  background: var(--ap-blue-soft);
+  color: var(--ap-blue);
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+/* Screen Titles ("Completed assignments", "Settings", "Submit assignment to get help") */
+.ap-screen-title {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 18px 0;
+  letter-spacing: -0.02em;
+}
+
+/* Clean Minimalist Cards */
+.ap-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 15px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s ease;
+}
+
+.ap-card-clickable {
+  cursor: pointer;
+}
+
+.ap-card-clickable:hover {
+  border-color: var(--ap-blue);
+}
+
+/* Native APSpace / iOS Grouped Inset List */
+.ap-list-group {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.ap-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-surface);
+}
+
+.ap-list-row:last-child {
+  border-bottom: none;
+}
+
+/* Native iOS / APSpace Toggle Switch */
+.ap-switch {
+  position: relative;
+  width: 44px;
+  height: 25px;
+  border-radius: 999px;
+  background: var(--border-color);
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.ap-switch.on {
+  background: var(--ap-blue);
+}
+
+.ap-switch-thumb {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(0);
+}
+
+.ap-switch.on .ap-switch-thumb {
+  transform: translateX(19px);
+}
+
+/* Docked Native Bottom Navigation Bar (View all | Dashboard | Settings) */
+.ap-bottom-nav-fixed {
+  width: 100%;
+  height: 66px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  box-shadow: var(--shadow-nav);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  flex-shrink: 0;
+  z-index: 40;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.ap-tab-item {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 0;
+  color: var(--text-muted);
+  font-size: 0.73rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.ap-tab-item.active {
+  color: var(--ap-blue);
+  font-weight: 700;
+}
+
+/* Custom Inputs */
+.ap-input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.ap-input:focus {
+  border-color: var(--ap-blue);
+  background: var(--bg-surface);
+}
+
+/* =========================================================
+   SIMPLIFIED MOBILE & WEB SIGN-IN / SETUP LAYOUT
+   ========================================================= */
+.ap-signin-card {
+  width: 100%;
+  max-width: 440px;
+  margin: 4px auto 0;
+}
+
+.ap-signin-group {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ap-signin-divider {
+  height: 1px;
+  background: var(--border-color);
+  width: 100%;
+}
+
+.ap-signin-optional-btn {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  margin-bottom: 12px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.ap-signin-optional-btn:hover {
+  border-color: var(--ap-blue-border);
+  color: var(--text-primary);
+}
+
+.ap-signin-optional-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ap-schedule-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 1px solid var(--ap-blue-border);
+  background: var(--ap-blue-soft);
+  color: var(--ap-blue);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.ap-schedule-chip:hover {
+  border-color: var(--ap-blue);
+}
+
+.ap-schedule-chip-ready {
+  border-color: rgba(22, 163, 74, 0.3);
+  background: rgba(22, 163, 74, 0.1);
+  color: #16a34a;
+}
+
+.ap-schedule-chip-muted {
+  border-color: var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+/* =========================================================
+   DESKTOP WEB WORKSPACE LAYOUT (>= 900px)
+   Designed for laptops where students write code & read PDFs
+   ========================================================= */
+@media (min-width: 900px) {
+  .ap-sheet {
+    max-width: 100%;
+    width: 100%;
+    height: 100dvh;
+    box-shadow: none;
+    border: none;
+  }
+
+  .ap-body-layout {
+    flex-direction: row;
+  }
+
+  .ap-header {
+    height: 64px;
+    padding: 0 32px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  /* Left Sidebar on Desktop */
+  .ap-desktop-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 288px;
+    flex-shrink: 0;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-color);
+    padding: 20px 16px;
+    overflow-y: auto;
+    gap: 18px;
+  }
+
+  .ap-sidebar-section-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    padding: 0 10px;
+    margin-bottom: 6px;
+  }
+
+  .ap-sidebar-nav-btn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .ap-sidebar-nav-btn:hover {
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+  }
+
+  .ap-sidebar-nav-btn.active {
+    background: var(--ap-blue-soft);
+    color: var(--ap-blue);
+    font-weight: 800;
+  }
+
+  /* Hide mobile bottom bar on Desktop (since we have the left sidebar) */
+  .ap-bottom-nav-fixed {
+    display: none;
+  }
+
+  /* Spacious Desktop Main Scroll Area */
+  .ap-content {
+    padding: 32px 42px 48px 42px;
+  }
+
+  .ap-desktop-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Sign-in Card Centered on Desktop */
+  .ap-signin-card {
+    max-width: 500px;
+    margin: 28px auto;
+    padding: 32px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Dashboard Profile + Quick Actions Row on Desktop */
+  .ap-dashboard-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+  }
+
+  .ap-dashboard-hero .ap-profile-box {
+    flex-direction: row;
+    text-align: left;
+    margin: 0;
+    gap: 18px;
+  }
+
+  .ap-dashboard-hero .ap-avatar {
+    width: 84px;
+    height: 84px;
+    margin-bottom: 0;
+  }
+
+  .ap-dashboard-actions {
+    display: flex;
+    flex-direction: column !important;
+    gap: 10px;
+    margin-bottom: 0 !important;
+    min-width: 310px;
+  }
+
+  /* 2-Column / 3-Column Responsive Grid for Modules on Desktop */
+  .ap-modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 16px;
+  }
+
+  /* 2-Column Split-View for Assignment Workspace on Laptop */
+  .ap-workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.95fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .ap-workspace-col-side {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE QUICK ACTIONS GRID & TILES
+   ========================================================= */
+.ap-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 640px) {
+  .ap-actions-grid {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+}
+
+.ap-action-tile {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+  min-height: 56px;
+  position: relative;
+  user-select: none;
+}
+
+.ap-action-tile:hover {
+  border-color: var(--ap-blue);
+  background: var(--bg-subtle);
+}
+
+.ap-action-tile:active {
+  transform: scale(0.98);
+}
+
+.ap-action-tile-primary {
+  background: var(--ap-blue-soft);
+  border: 1.5px solid rgba(0, 102, 235, 0.4);
+}
+
+.ap-action-tile-primary:hover {
+  background: rgba(0, 102, 235, 0.12);
+  border-color: var(--ap-blue);
+}
+
+.ap-action-tile-title {
+  font-size: 0.79rem;
+  font-weight: 750;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.2;
+}
+
+.ap-action-tile-desc {
+  font-size: 0.69rem;
+  color: var(--text-secondary);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+@keyframes apSlideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 40px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Inline blue/outline pills inside flex rows never stretch to 100% or crush sibling labels */
+.ap-btn-inline {
+  width: auto !important;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ap-list-row > div:first-child,
+.ap-list-row > span:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.ap-list-row .ap-btn-outline,
+.ap-list-row .ap-btn-blue {
+  width: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   MINIMALIST GROUPED SETTINGS UI
+   ========================================================= */
+.ap-settings-content {
+  background: var(--bg-page);
+}
+
+.ap-settings-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  padding: 18px 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.045);
+}
+
+.theme-dark .ap-settings-card {
+  box-shadow: var(--shadow-card);
+}
+
+.ap-settings-section-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+  margin: 0 0 12px 4px;
+}
+
+.ap-settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ap-settings-row {
+  background: var(--bg-subtle);
+  border: 1px solid rgba(15, 23, 42, 0.045);
+  border-radius: 14px;
+  padding: 12px 14px;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.theme-dark .ap-settings-row {
+  border-color: var(--border-color);
+}
+
+.ap-settings-row-clickable {
+  cursor: pointer;
+}
+
+.ap-settings-row-clickable:hover {
+  border-color: var(--ap-blue-border);
+}
+
+.ap-settings-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ap-settings-row-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.ap-settings-row-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.ap-settings-row-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+
+.ap-settings-pill {
+  height: 30px;
+  min-width: 64px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: transform 0.1s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.ap-settings-pill:active {
+  transform: scale(0.96);
+}
+
+.ap-settings-pill-blue {
+  background: var(--ap-blue);
+  color: #ffffff;
+}
+
+.ap-settings-pill-blue:hover {
+  background: var(--ap-blue-hover);
+}
+
+.ap-settings-pill-danger {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.ap-settings-pill-danger:hover {
+  background: #b91c1c;
+}
+
+.ap-settings-pill-muted {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.ap-settings-pill-muted:hover {
+  border-color: var(--ap-blue);
+  color: var(--ap-blue);
+}
+
+.ap-settings-card .ap-switch {
+  width: 62px;
+  height: 30px;
+  padding: 3px;
+  background: #cbd5e1;
+}
+
+.theme-dark .ap-settings-card .ap-switch {
+  background: #3f3f46;
+}
+
+.ap-settings-card .ap-switch.on {
+  background: var(--ap-blue);
+}
+
+.ap-settings-card .ap-switch-thumb {
+  width: 24px;
+  height: 24px;
+}
+
+.ap-settings-card .ap-switch.on .ap-switch-thumb {
+  transform: translateX(32px);
+}
+
+/* =========================================================
+   MOBILE ERGONOMICS (< 900px): ANTI-SQUISH & THUMB LAYOUT
+   ========================================================= */
+@media (max-width: 899px) {
+  .ap-stage {
+    justify-content: flex-start;
+  }
+
+  .ap-sheet {
+    max-width: 100%;
+  }
+
+  .ap-header {
+    height: 54px;
+    padding: 0 14px;
+  }
+
+  .ap-content {
+    padding: 14px 14px 24px 14px;
+  }
+
+  .ap-screen-title {
+    font-size: 1.14rem;
+    margin-bottom: 14px;
+  }
+
+  .ap-card {
+    padding: 13px;
+    border-radius: 14px;
+  }
+
+  .ap-list-row {
+    padding: 12px 13px;
+    gap: 10px;
+  }
+
+  .ap-list-row .ap-btn-outline,
+  .ap-list-row .ap-btn-blue {
+    padding: 7px 11px !important;
+    font-size: 0.74rem !important;
+  }
+
+  /* Compact Dashboard hero so Schedule & Deadlines appear immediately above the fold */
+  .ap-dashboard-hero .ap-profile-box {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 12px;
+    margin-top: 0;
+    margin-bottom: 12px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+  }
+
+  .ap-dashboard-hero .ap-avatar {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .ap-dashboard-hero .ap-profile-name {
+    font-size: 1.02rem;
+    margin-bottom: 2px;
+  }
+
+  .ap-dashboard-hero .ap-profile-meta {
+    font-size: 0.74rem;
+  }
+
+  .ap-dashboard-actions {
+    gap: 8px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .ap-dashboard-actions .ap-btn-blue,
+  .ap-dashboard-actions .ap-btn-outline {
+    padding: 11px 14px;
+    font-size: 0.85rem;
+    border-radius: 12px;
+  }
+
+  /* 16px prevents iOS Safari auto-zooming / squishing the page when tapping inputs */
+  .ap-input {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+
+  .ap-actions-grid {
+    gap: 8px;
+  }
+
+  .ap-action-tile {
+    padding: 10px;
+    min-height: 52px;
+  }
+
+  .ap-action-tile-title {
+    font-size: 0.74rem;
+  }
+
+  .ap-bottom-nav-fixed {
+    height: calc(58px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 500px) and (max-width: 899px) {
+  .ap-sheet {
+    max-width: 500px;
+  }
+}
+
+

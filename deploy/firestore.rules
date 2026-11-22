@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /global_module_briefs/{docId} {
+      // Everyone in the intake can fast-read pre-parsed module briefs
+      allow read: if true;
+
+      // Allow first student / team lead to publish a valid parsed brief
+      allow create: if request.resource.data.isOfficialReady == true
+        && request.resource.data.intakeCode is string
+        && request.resource.data.intakeCode.size() >= 3
+        && request.resource.data.moduleCode is string
+        && request.resource.data.moduleCode.size() >= 3
+        && request.resource.data.parsedChecklist is list
+        && request.resource.data.parsedChecklist.size() > 0
+        && request.resource.data.parsedChecklist.size() <= 40
+        && request.resource.data.wordCount is number
+        && request.resource.data.wordCount >= 25;
+
+      // Protect verified official briefs from being overwritten or vandalized
+      allow update: if resource.data.isOfficialReady != true
+        && request.resource.data.isOfficialReady == true
+        && request.resource.data.parsedChecklist is list
+        && request.resource.data.parsedChecklist.size() > 0
+        && request.resource.data.parsedChecklist.size() <= 40;
+
+      // Never allow client-side deletion
+      allow delete: if false;
+    }
+
+    match /global_intake_deadlines/{intakeId} {
+      // Everyone in the intake can read crowd-synced coursework deadlines
+      allow read: if true;
+
+      // Any student in the intake can share anonymized module deadlines (zero personal data)
+      allow create, update: if request.resource.data.intakeCode is string
+        && request.resource.data.intakeCode.size() >= 3
+        && request.resource.data.deadlines is list
+        && request.resource.data.deadlines.size() > 0
+        && request.resource.data.deadlines.size() <= 30;
+
+      allow delete: if false;
+    }
+
+    // Block access to any other collections by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

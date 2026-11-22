@@ -1,0 +1,10 @@
+{
+  "short_name": "APU Copilot",
+  "name": "APU Assignment Copilot — APSpace Companion",
+  "description": "AI-powered assignment brief deconstructor, action checklist, and resource kit for APU students.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#0a0f1d",
+  "background_color": "#0a0f1d",
+  "orientation": "portrait-primary"
+}
