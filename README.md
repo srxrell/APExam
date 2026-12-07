@@ -26,4 +26,4 @@ Fully-functional cross-platform application (**Web + Mobile PWA / Capacitor**) w
    - Local storage and Google Gemini API key validation, Theme switch (`Light` / `Dark` / `System`), Intake select (`Intake Code`) and cache reset `Dexie.js` (`IndexedDB`).
 
 
-# For any updates and suggestions I will use SUGGESTIONS.md / UPDATES.md / BUGREPORT.md / FIX.md
+### Made by Serell Vorne (@caelis1784)
