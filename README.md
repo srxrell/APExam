@@ -1,3 +1,5 @@
+<img src="./photo_2026-12-07_14-27-47.jpg" alt="APExam Preview"></img>
+
 # APU Copilot / APSpace Companion
 
 Fully-functional cross-platform application (**Web + Mobile PWA / Capacitor**) written in **Ionic Framework v8 + React 18 + TypeScript + Vite**, inspired by **APSpace Reimagined** theme colors (`#0a192f` Navy, `#d32f2f` Ruby Red, `#f5f7fb` Light Surface и `#0b0f19` Navy-Dark).
